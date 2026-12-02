@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "text-to-sql-analytics-agent"
+version = "0.1.0"
+description = "LangGraph agent that turns business questions into safe, validated SQL and returns tables, summaries and charts through FastAPI."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Wasif Mehmood" }]
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.7",
+    "langchain-core>=0.3",
+    "langgraph>=0.4",
+    "sqlalchemy>=2.0",
+    "sqlglot>=25.0",
+    "pandas>=2.2",
+    "matplotlib>=3.8",
+    "rank-bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+groq = ["langchain-groq>=0.2"]
+openai = ["langchain-openai>=0.2"]
+ollama = ["langchain-ollama>=0.2"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "mypy>=1.11", "pandas-stubs"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sql_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+mypy_path = "src"

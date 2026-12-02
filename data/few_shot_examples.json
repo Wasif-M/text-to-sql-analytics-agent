@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What was the total completed transaction volume per month in 2025?",
+    "sql": "SELECT date_trunc('month', created_at)::date AS month, SUM(amount_pkr) AS total_amount_pkr\nFROM transactions\nWHERE status = 'completed' AND created_at >= '2025-01-01' AND created_at < '2026-01-01'\nGROUP BY 1\nORDER BY 1"
+  },
+  {
+    "question": "Top 5 merchant categories by card spend",
+    "sql": "SELECT m.category, SUM(t.amount_pkr) AS total_spend_pkr\nFROM transactions t\nJOIN merchants m ON m.merchant_id = t.merchant_id\nWHERE t.channel = 'card' AND t.status = 'completed'\nGROUP BY m.category\nORDER BY total_spend_pkr DESC\nLIMIT 5"
+  },
+  {
+    "question": "How many active customers are there in each city?",
+    "sql": "SELECT c.city, COUNT(DISTINCT c.customer_id) AS active_customers\nFROM customers c\nJOIN accounts a ON a.customer_id = c.customer_id\nWHERE a.status = 'active'\nGROUP BY c.city\nORDER BY active_customers DESC"
+  },
+  {
+    "question": "What is the failure rate by payment channel?",
+    "sql": "SELECT channel,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'failed') / COUNT(*), 2) AS failure_rate_pct\nFROM transactions\nGROUP BY channel\nORDER BY failure_rate_pct DESC"
+  },
+  {
+    "question": "Average transaction amount by customer segment",
+    "sql": "SELECT c.segment, ROUND(AVG(t.amount_pkr), 2) AS avg_amount_pkr\nFROM transactions t\nJOIN accounts a ON a.account_id = t.account_id\nJOIN customers c ON c.customer_id = a.customer_id\nWHERE t.status = 'completed'\nGROUP BY c.segment\nORDER BY avg_amount_pkr DESC"
+  }
+]

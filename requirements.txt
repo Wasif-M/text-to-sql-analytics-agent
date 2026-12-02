@@ -1,0 +1,14 @@
+# Runtime (pin exact versions with `pip freeze > requirements.lock` for production builds)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.7
+langchain-core>=0.3
+langgraph>=0.4
+langchain-groq>=0.2
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+sqlglot>=25.0
+pandas>=2.2
+matplotlib>=3.8
+rank-bm25>=0.2.2
