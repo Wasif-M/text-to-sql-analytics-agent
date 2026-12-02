@@ -44,7 +44,8 @@ SELECT
     ch,
     (ARRAY['completed', 'completed', 'completed', 'completed', 'completed', 'completed',
            'completed', 'completed', 'failed', 'reversed'])[1 + floor(random() * 10)::int],
-    TIMESTAMPTZ '2025-01-01 00:00:00+05' + (random() * interval '365 days')
+    -- UTC anchor + 364 days keeps every row inside calendar-year 2025 in any session time zone east of UTC.
+    TIMESTAMPTZ '2025-01-01 00:00:00+00' + (random() * interval '364 days')
 FROM (
     SELECT
         1 + floor(random() * (SELECT count(*) FROM accounts))::int AS account_id,

@@ -38,7 +38,8 @@ def test_catalog_reads_comments() -> None:
 
 def test_guarded_query_runs(executor: QueryExecutor) -> None:
     sql = SQLGuard(TABLES, max_rows=50).validate(
-        "SELECT date_trunc('month', created_at)::date AS month, SUM(amount_pkr) AS total "
+        "SELECT date_trunc('month', created_at AT TIME ZONE 'UTC')::date AS month, "
+        "SUM(amount_pkr) AS total "
         "FROM transactions WHERE status = 'completed' GROUP BY 1 ORDER BY 1"
     )
     assert sql.ok and sql.sql
